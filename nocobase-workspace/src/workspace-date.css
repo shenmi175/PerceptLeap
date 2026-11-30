@@ -1,0 +1,13 @@
+.workspace-date-field { min-width: 0; }
+.workspace-date-field > label { color: var(--muted); align-self: center; font-size: var(--text-control); }
+.workspace-date-field:not(.property-row) > label { display: inline-block; margin-bottom: 4px; }
+.workspace-date-field .workspace-date-input { display: flex; align-items: center; gap: 4px; min-width: 0; }
+.workspace-date-input input { flex: 1; min-width: 0; max-width: 100%; background: var(--sidebar); color: var(--text); color-scheme: light; }
+:root[data-theme="dark"] .workspace-date-input input { color-scheme: dark; }
+.workspace-app .workspace-date-input .icon-button { flex: none; width: 24px; height: 24px; }
+.workspace-date-input .icon-button svg { width: 13px; }
+.workspace-date-input button { background: transparent; }
+.reminder-create .workspace-date-field { flex: 1; }
+.reminder-create .workspace-date-input input { font-size: var(--text-control); }
+.reminder-create .workspace-date-input > .icon-button { background: transparent; color: var(--muted); padding: 0; }
+.reminder-create > button { align-self: end; min-height: 28px; }

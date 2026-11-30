@@ -1,0 +1,56 @@
+.bn-editor .bn-block-content[data-adaptive-table] {
+  --document-table-handle-gutter: 9px;
+  --document-table-widget-gutter: 22px;
+  position: relative;
+  display: block;
+  min-inline-size: 0;
+}
+
+.bn-editor .bn-block-content[data-adaptive-table] > .tableWrapper {
+  /* Keep native handles outside the grid so cell edges align with the content track. */
+  --bn-table-handle-size: var(--document-table-handle-gutter);
+  --bn-table-widget-size: var(--document-table-widget-gutter);
+  width: calc(100% + var(--document-table-handle-gutter) + var(--document-table-widget-gutter));
+  max-width: none;
+  margin-inline: calc(-1 * var(--document-table-handle-gutter)) calc(-1 * var(--document-table-widget-gutter));
+  padding-inline: var(--document-table-handle-gutter) var(--document-table-widget-gutter);
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+
+.bn-editor .bn-block-content[data-adaptive-table] > .tableWrapper table {
+  /* BlockNote sets width:auto!important, so the shared grid overrides that rule. */
+  width: var(--document-table-grid-width, 100%) !important;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.bn-editor .bn-block-content[data-adaptive-table] > .tableWrapper col {
+  width: var(--document-table-auto-column-width, auto);
+}
+
+.bn-editor .bn-block-content[data-adaptive-table] :is(td, th) > p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  /* Include East Asian closing punctuation when laying out wrapped lines. */
+  text-spacing-trim: space-all;
+}
+
+.bn-editor .bn-block-content[data-adaptive-table] :is(td, th) > p :is(a, code) {
+  white-space: inherit;
+  overflow-wrap: inherit;
+}
+
+.bn-editor .bn-block-content[data-adaptive-table][data-cell-wrap="false"] :is(td, th) > p {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media print {
+  .bn-editor .bn-block-content[data-adaptive-table][data-cell-wrap="false"] :is(td, th) > p {
+    overflow: visible;
+    white-space: pre-wrap;
+  }
+}

@@ -1,0 +1,55 @@
+.workspace-app .template-page {
+  min-width: 0;
+  min-height: 0;
+  padding: 28px clamp(16px, 4vw, 56px) 40px;
+}
+
+.template-page > :is(section, .template-page-heading) { max-width: 1120px; margin-inline: auto; }
+.template-page-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.template-page .template-page-heading h1 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: clamp(24px, 3vw, 29px); }
+.template-page-heading h1 svg { color: var(--muted); }
+.template-page-heading .primary-button { display: inline-flex; align-items: center; gap: 5px; min-height: 34px; padding: 5px 10px; font-size: var(--text-control); }
+.template-page-heading .primary-button svg { width: 15px; }
+.template-page > section { margin-top: 25px; }
+.template-page h2 { margin: 0 0 10px; font-size: 15px; font-weight: 650; }
+
+.template-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 235px), 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.template-cards button {
+  display: grid; grid-template-columns: 18px minmax(0, 1fr) auto; align-items: start; gap: 10px; width: 100%; min-height: 66px;
+  padding: 11px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); text-align: left; cursor: pointer;
+}
+.template-cards button:hover { background: var(--hover); }
+.template-cards button > :is(svg, .custom-note-icon) { margin-top: 2px; color: var(--muted); }
+.template-cards strong { display: block; overflow: hidden; font-size: 14px; text-overflow: ellipsis; white-space: nowrap; }
+.template-cards small { display: -webkit-box; overflow: hidden; margin-top: 3px; color: var(--muted); font-size: var(--text-small); -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; }
+.template-cards .template-visibility { color: var(--muted); font-size: var(--text-small); }
+.template-empty { margin: 3px 0; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+
+.workspace-dialog.template-dialog { width: min(460px, calc(100% - 24px)); }
+.workspace-dialog.template-dialog-wide { width: min(680px, calc(100% - 24px)); }
+.template-dialog-content { display: grid; gap: 11px; padding: clamp(14px, 4vw, 20px); }
+.template-dialog-content > p { margin: 0; overflow-wrap: anywhere; }
+.template-dialog-heading { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+.template-dialog-heading h2 { margin: 0; overflow-wrap: anywhere; font-size: 18px; }
+.template-dialog-heading .icon-button { flex: none; }
+.template-dialog-content label { display: grid; gap: 5px; }
+.template-dialog-content :is(label, .template-field) { color: var(--muted); font-size: var(--text-control); }
+.template-dialog-content :is(label > input, label > textarea, label > select) {
+  width: 100%; min-width: 0; padding: 7px 9px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); font: inherit;
+}
+.template-dialog-content textarea { resize: vertical; }
+.template-dialog-content footer { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.template-dialog-content footer button {
+  min-height: 32px; padding: 5px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); color: var(--text); cursor: pointer;
+}
+.template-dialog-content footer button:enabled:hover { background: var(--hover); }
+.template-dialog-content footer button:disabled { opacity: .5; cursor: default; }
+.template-dialog-content footer .danger-subtle, .template-error { color: var(--danger); }
+.workspace-dialog .template-dialog-content .template-error { font-size: var(--text-control); }
+.workspace-dialog .template-dialog-content .primary-button { border-color: transparent; background: var(--accent); color: var(--on-accent); }
+
+.template-rich-editor { min-width: 0; max-height: 44dvh; overflow: auto; border: 1px solid var(--border); border-radius: var(--radius-sm); }
+.template-rich-editor.is-preview { border-color: transparent; }
+.template-rich-editor .bn-editor { min-height: 105px; padding: 8px 22px; background: var(--surface); color: var(--text); overflow-wrap: anywhere; }
+.template-rich-editor.is-preview .bn-editor { min-height: 0; padding-inline: 8px; background: transparent; }
+.template-rich-editor :is(pre, .tableWrapper) { max-width: 100%; overflow: auto; }

@@ -1,0 +1,17 @@
+node_modules/
+dist/
+*.tsbuildinfo
+playwright-report/
+test-results/
+.env
+.env.*
+*.log
+*.sqlite
+*.sqlite3
+*.dump
+*.sql
+*.pem
+*.key
+*.p12
+*.zip
+*.tar.gz

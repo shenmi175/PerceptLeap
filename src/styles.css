@@ -1,0 +1,188 @@
+:root {
+  font-family: Inter, system-ui, "Microsoft YaHei", sans-serif;
+  color-scheme: light;
+  --text: #37352f;
+  --muted: #656461;
+  --surface: #ffffff;
+  --sidebar: #f7f7f5;
+  --border: rgb(55 53 47 / 12%);
+  --accent: #2383e2;
+  --accent-text: #1766b3;
+  background: var(--surface);
+  color: var(--text);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --text: #e9e9e7;
+  --muted: #a2a19e;
+  --surface: #191919;
+  --sidebar: #202020;
+  --border: rgb(255 255 255 / 12%);
+  --accent-text: #74b7fb;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* The embedded WebView can resolve the percentage height chain to zero. */
+:root[data-editor-host="compose"],
+:root[data-editor-host="compose"] body,
+:root[data-editor-host="compose"] #root {
+  height: var(--visible-height, 100dvh);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.probe,
+.editor-viewport {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  height: var(--visible-height, 100dvh);
+  max-width: 960px;
+  margin-inline: auto;
+  overflow: hidden;
+  padding-top: env(safe-area-inset-top);
+}
+
+.probe--compose,
+.editor-viewport {
+  grid-template-rows: minmax(0, 1fr);
+  padding-top: 0;
+}
+
+.probe-header,
+.save-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right));
+}
+
+.probe-header {
+  padding-block: 8px;
+  background: var(--sidebar);
+}
+
+.brand {
+  color: var(--accent-text);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.screen-label {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.probe-header button,
+.save-bar button,
+.toolbar button {
+  min-width: 48px;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  white-space: nowrap;
+}
+
+.probe-header button:active,
+.save-bar button:active,
+.toolbar button:active {
+  background: var(--border);
+}
+
+.save-bar {
+  min-height: 48px;
+  color: var(--muted);
+  font-size: 13px;
+  gap: 4px;
+}
+
+.save-bar button,
+[data-state="error"] {
+  color: var(--accent-text);
+}
+
+.document-scroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+  min-width: 0;
+}
+
+.document {
+  max-width: 760px;
+  margin-inline: auto;
+  padding-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right));
+  padding-block: 20px 40px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.document .bn-editor {
+  padding-inline: 0;
+  background: var(--surface);
+  color: var(--text);
+  font-family: inherit;
+}
+
+.document .bn-editor h1 {
+  line-height: 1.25;
+  font-size: 30px;
+}
+
+.document .tableWrapper,
+.document .bn-editor pre {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+}
+
+.document .bn-editor [data-content-type="table"] table {
+  width: max-content !important;
+}
+
+.document .bn-file-name,
+.document .bn-file-and-caption-wrapper {
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  white-space: normal;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 3px 12px max(3px, env(safe-area-inset-bottom));
+  border-top: 1px solid var(--border);
+  background: var(--sidebar);
+  overflow-x: auto;
+}
+
+.toolbar button {
+  font-size: 14px;
+}
+
+@media (min-width: 600px) {
+  .document {
+    padding-inline: 32px;
+  }
+}

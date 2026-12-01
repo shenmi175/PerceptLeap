@@ -1,0 +1,158 @@
+apply plugin: 'com.android.application'
+apply plugin: 'org.jetbrains.kotlin.android'
+apply plugin: 'org.jetbrains.kotlin.plugin.compose'
+apply plugin: 'org.jetbrains.kotlin.kapt'
+
+def releaseSigning = [
+    store: System.getenv('PERCEPTLEAP_KEYSTORE'),
+    storePassword: System.getenv('PERCEPTLEAP_KEYSTORE_PASSWORD'),
+    alias: System.getenv('PERCEPTLEAP_KEY_ALIAS'),
+    keyPassword: System.getenv('PERCEPTLEAP_KEY_PASSWORD'),
+]
+def hasReleaseSigning = releaseSigning.values().every { it }
+
+android {
+    namespace 'com.perceptleap.android.composeprobe'
+    compileSdk rootProject.ext.compileSdkVersion
+
+    defaultConfig {
+        applicationId 'com.perceptleap.android'
+        minSdk rootProject.ext.minSdkVersion
+        targetSdk rootProject.ext.targetSdkVersion
+        versionCode 1
+        versionName '1.0.0'
+        testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
+    }
+
+    flavorDimensions 'environment'
+    productFlavors {
+        staging {
+            dimension 'environment'
+            applicationIdSuffix '.staging'
+            resValue 'string', 'app_name', 'PerceptLeap 测试版'
+            buildConfigField 'String', 'SERVICE_URL', '"https://127.0.0.1:18443"'
+        }
+        production {
+            dimension 'environment'
+            buildConfigField 'String', 'SERVICE_URL', '""'
+        }
+    }
+
+    signingConfigs {
+        if (hasReleaseSigning) {
+            productionRelease {
+                storeFile file(releaseSigning.store)
+                storePassword releaseSigning.storePassword
+                keyAlias releaseSigning.alias
+                keyPassword releaseSigning.keyPassword
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+            if (hasReleaseSigning) signingConfig signingConfigs.productionRelease
+        }
+        benchmark {
+            initWith release
+            signingConfig signingConfigs.debug
+            matchingFallbacks = ['release']
+        }
+    }
+
+    buildFeatures {
+        compose true
+        buildConfig true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    sourceSets {
+        main.assets.srcDir layout.buildDirectory.dir('generated/editor-assets')
+    }
+}
+
+androidComponents.beforeVariants(androidComponents.selector().withBuildType('benchmark')) { variant ->
+    if (variant.productFlavors.any { it.second == 'production' }) variant.enable = false
+}
+
+kotlin {
+    jvmToolchain(21)
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
+    }
+}
+
+def editorDist = rootProject.file('../dist-editor')
+def copyEditorAssets = tasks.register('copyEditorAssets', Sync) {
+    from editorDist
+    into layout.buildDirectory.dir('generated/editor-assets/editor')
+}
+
+tasks.register('verifyEditorBundle') {
+    doLast {
+        if (!new File(editorDist, 'editor.html').isFile()) {
+            throw new GradleException('Run pnpm run build:editor at the project root first.')
+        }
+    }
+}
+
+tasks.named('preBuild') {
+    dependsOn tasks.named('verifyEditorBundle'), copyEditorAssets
+}
+
+abstract class StageTrustResources extends DefaultTask {
+    @InputFile
+    abstract RegularFileProperty getCertificate()
+
+    @OutputDirectory
+    abstract DirectoryProperty getResourceDirectory()
+
+    @TaskAction
+    void prepare() {
+        def rawDirectory = resourceDirectory.dir('raw').get().asFile
+        rawDirectory.mkdirs()
+        new File(rawDirectory, 'perceptleap_stage_ca.pem').bytes = certificate.get().asFile.bytes
+    }
+}
+
+def prepareStagingTrust = tasks.register('prepareStagingTrust', StageTrustResources) {
+    certificate.set(rootProject.file('../.local/staging/ca.pem'))
+    resourceDirectory.set(layout.buildDirectory.dir('generated/staging-trust'))
+}
+
+androidComponents.onVariants(androidComponents.selector().all()) { variant ->
+    if (variant.productFlavors.any { it.second == 'staging' }) {
+        variant.sources.res.addGeneratedSourceDirectory(prepareStagingTrust, { it.resourceDirectory })
+    }
+}
+
+dependencies {
+    implementation platform('androidx.compose:compose-bom:2025.08.01')
+    implementation 'androidx.activity:activity-compose:1.11.0'
+    implementation 'androidx.compose.foundation:foundation'
+    implementation 'androidx.compose.material:material-icons-core'
+    implementation 'androidx.compose.material3:material3'
+    implementation 'androidx.compose.ui:ui'
+    implementation 'androidx.navigation:navigation-compose:2.9.5'
+    implementation 'androidx.webkit:webkit:1.14.0'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-compose:2.9.0'
+    implementation 'androidx.lifecycle:lifecycle-runtime-compose:2.9.0'
+    implementation 'androidx.core:core-splashscreen:1.0.1'
+    implementation 'com.squareup.okhttp3:okhttp:4.12.0'
+    implementation 'androidx.room:room-runtime:2.7.2'
+    implementation 'androidx.room:room-ktx:2.7.2'
+    kapt 'androidx.room:room-compiler:2.7.2'
+    implementation 'androidx.datastore:datastore-preferences:1.1.7'
+    implementation 'androidx.work:work-runtime-ktx:2.10.3'
+    benchmarkImplementation 'androidx.profileinstaller:profileinstaller:1.4.1'
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'com.squareup.okhttp3:mockwebserver:4.12.0'
+    testImplementation 'org.json:json:20240303'
+}

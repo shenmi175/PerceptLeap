@@ -1,0 +1,9 @@
+<resources>
+    <color name="perceptleap_launcher_background">#1766B3</color>
+    <color name="perceptleap_window_background">#F5F7FA</color>
+    <style name="Theme.PerceptLeap.Workspace.Base" parent="Theme.PerceptLeap">
+        <item name="android:windowBackground">@color/perceptleap_window_background</item>
+        <item name="android:colorAccent">@color/perceptleap_launcher_background</item>
+    </style>
+    <style name="Theme.PerceptLeap.Workspace" parent="Theme.PerceptLeap.Workspace.Base" />
+</resources>

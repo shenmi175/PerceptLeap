@@ -1,0 +1,10 @@
+include ':composeProbe'
+include ':benchmark'
+
+def capacitorPlugins = file('capacitor-cordova-android-plugins')
+if (new File(capacitorPlugins, 'build.gradle').isFile()) {
+    include ':app'
+    include ':capacitor-cordova-android-plugins'
+    project(':capacitor-cordova-android-plugins').projectDir = capacitorPlugins
+    apply from: 'capacitor.settings.gradle'
+}
